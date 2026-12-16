@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Imronbek portfoliosi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700&family=Manrope:wght@400;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: aurora field + frosted glass panels, generous space. Single dark look. */
+:root{color-scheme:dark;--bg:#07060d;--fg:#f4f1fb;--muted:#aaa3bf;--glass:#ffffff0a;--line:#ffffff1c;--a:#8b5cf6;--b:#22d3ee;--c:#f472b6;
+--display:Unbounded,system-ui,sans-serif;--body:Manrope,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+body{background:var(--bg);color:var(--fg);font:16px/1.7 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 56px;overflow-x:hidden}
+#bgc{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;max-width:900px;margin:auto;display:grid;gap:88px}
+main>*{min-width:0}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;font-weight:700}
+p{margin:0}
+nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:12px 18px;border:1px solid var(--line);border-radius:99px;background:var(--glass);backdrop-filter:blur(14px);font-size:.85rem}
+nav b{font-family:var(--display);font-weight:400}
+nav span{color:var(--muted)}
+.hero{display:grid;gap:26px;padding-block:44px 8px}
+.kicker{font:.8rem var(--mono);color:var(--b);letter-spacing:.15em;text-transform:uppercase}
+h1{font-size:clamp(2rem,10vw,5.8rem);letter-spacing:-.035em}
+h1 em{display:block;font-style:normal;background:linear-gradient(100deg,var(--b),var(--a),var(--c),var(--b));background-size:250%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 9s linear infinite;padding-bottom:6px}
+@keyframes flow{to{background-position:250%}}
+.lead{font-size:1.1rem;color:var(--muted);max-width:54ch}
+#type{color:var(--fg);font-weight:600}
+.btn{justify-self:start;font:600 .9rem var(--body);color:var(--fg);text-decoration:none;padding:11px 22px;border-radius:99px;border:1px solid transparent;background:linear-gradient(#0d0b17,#0d0b17) padding-box,linear-gradient(100deg,var(--b),var(--a),var(--c)) border-box;cursor:pointer;transition:box-shadow .3s,transform .3s}
+.btn:hover{box-shadow:0 0 32px #8b5cf688;transform:translateY(-2px)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--b);outline-offset:3px}
+h2{font-size:clamp(1.2rem,4vw,1.75rem);margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px}
+.glass{--x:50%;--y:-40%;border:1px solid var(--line);border-radius:24px;padding:24px;background:radial-gradient(340px circle at var(--x) var(--y),#8b5cf624,transparent 65%),var(--glass);backdrop-filter:blur(16px);transition:border-color .3s}
+.glass:hover{border-color:#ffffff40}
+.glass h3{font-size:.92rem;margin-bottom:10px}
+.glass p{color:var(--muted);font-size:.94rem}
+.glass small{display:block;font:.72rem var(--mono);color:var(--c);margin-bottom:12px;letter-spacing:.1em;text-transform:uppercase}
+.track{color:inherit;text-decoration:none}
+.term{border:1px solid var(--line);border-radius:24px;background:#05040acc;backdrop-filter:blur(16px)}
+#out{height:190px;overflow-y:auto;padding:20px;font:.84rem/1.75 var(--mono);color:var(--b);white-space:pre-wrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 18px}
+.chips button{font:.78rem var(--mono);color:var(--fg);background:var(--glass);border:1px solid var(--line);border-radius:99px;padding:8px 13px;cursor:pointer}
+.chips button:hover{border-color:var(--a)}
+.game{display:grid;gap:16px;justify-items:center}
+#snake{width:100%;max-width:420px;aspect-ratio:1;border-radius:24px;border:1px solid var(--line);background:#05040ad9;box-shadow:0 0 70px #8b5cf640;touch-action:none}
+.score{display:flex;gap:16px;align-items:center;justify-content:space-between;width:100%;max-width:420px;font:.84rem var(--mono)}
+.pad{display:grid;grid-template-columns:repeat(3,54px);gap:8px}
+.pad button{height:48px;color:var(--fg);background:var(--glass);border:1px solid var(--line);border-radius:16px;cursor:pointer;touch-action:manipulation}
+.pad button:first-child{grid-column:2}
+.pad button:nth-child(2){grid-column:1}
+.hint{font-size:.8rem;color:var(--muted);text-align:center}
+footer{text-align:center;font-size:.8rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body{margin:0}
+img{max-width:100%}
+</style>
+</head>
+<body>
+<canvas id="bgc"></canvas>
+<main>
+<div>
+<nav><b>imronbek.</b><span>Namangan, O'zbekiston</span></nav>
+<header class="hero">
+  <div class="kicker">Portfolio 2026</div>
+  <h1>Salom, men<em>Imronbek</em></h1>
+  <p class="lead">Algoritm o'quv kursida web dasturlashni o'rganyapman. Hozircha <span id="type">web dasturchi</span></p>
+  <a class="btn" href="https://www.instagram.com/111.o888/" target="_blank" rel="noopener">Instagram: @111.o888</a>
+</header>
+</div>
+<section>
+  <h2>Men haqimda</h2>
+  <div class="grid">
+    <div class="glass"><small>kimman</small><h3>Oddiy bola</h3><p>Namangandanman. Qiziqarli loyihalar qilishni yaxshi ko'raman.</p></div>
+    <div class="glass"><small>o'qish</small><h3>Algoritm</h3><p>Web dasturlashni shu yerda o'rganyapman. Maktabda unchalik zo'r emasman, lekin kodga kelganda gap boshqa.</p></div>
+    <div class="glass"><small>usulim</small><h3>Sinab o'rganaman</h3><p>G'oya topaman, yozaman, buzaman, tuzataman, yana sinayman.</p></div>
+    <div class="glass"><small>loyihalar</small><h3>Endi boshlanyapti</h3><p>Loyihalarim hali hayratlanarli emas. Birinchisi shu sayt, Claude yordamida qilingan.</p></div>
+  </div>
+</section>
+<section>
+  <h2>Qiziqishlar</h2>
+  <div class="grid">
+    <a class="glass track" href="https://www.youtube.com/results?search_query=Shahriyor+Seni+ko%27rdim" target="_blank" rel="noopener"><small>Shahriyor</small><h3>Seni ko'rdim</h3><p>YouTube'da tinglash →</p></a>
+    <a class="glass track" href="https://www.youtube.com/results?search_query=Shahriyor+Izhor" target="_blank" rel="noopener"><small>Shahriyor</small><h3>Izhor</h3><p>YouTube'da tinglash →</p></a>
+    <a class="glass track" href="https://www.youtube.com/results?search_query=Eminem+Lose+Yourself" target="_blank" rel="noopener"><small>Eminem</small><h3>Lose Yourself</h3><p>YouTube'da tinglash →</p></a>
+    <a class="glass track" href="https://www.youtube.com/results?search_query=Eminem+Mockingbird" target="_blank" rel="noopener"><small>Eminem</small><h3>Mockingbird</h3><p>YouTube'da tinglash →</p></a>
+  </div>
+</section>
+<section>
+  <h2>Terminal</h2>
+  <div class="term"><div id="out">Buyruqni tanlang.</div><div class="chips" id="cmds"></div></div>
+</section>
+<section>
+  <h2>Neon ilon</h2>
+  <div class="game">
+    <canvas id="snake" width="420" height="420"></canvas>
+    <div class="score"><span id="score">Ball: 0 · Rekord: 0</span><button class="btn" id="start">Boshlash</button></div>
+    <div class="pad"><button data-d="0,-1" aria-label="Yuqoriga">▲</button><button data-d="-1,0" aria-label="Chapga">◀</button><button data-d="0,1" aria-label="Pastga">▼</button><button data-d="1,0" aria-label="O'ngga">▶</button></div>
+    <p class="hint">Kompyuterda strelkalar, telefonda tugmalar yoki surish.</p>
+  </div>
+</section>
+<footer>Imronbek, 2026</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const C=['#8b5cf6','#22d3ee','#f472b6','#3b82f6'];
+const cv=$('bgc'),x=cv.getContext('2d');let mx=innerWidth/2,my=200,px=mx,py=my;
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;const g=e.target.closest&&e.target.closest('.glass');if(g){const r=g.getBoundingClientRect();g.style.setProperty('--x',e.clientX-r.left+'px');g.style.setProperty('--y',e.clientY-r.top+'px')}});
+function draw(t){const w=cv.width=innerWidth/4,h=cv.height=innerHeight/4;px+=(mx-px)*.04;py+=(my-py)*.04;
+ C.forEach((c,i)=>{const bx=i?w*(.5+.5*Math.sin(t/(5200+i*900)+i*2)):px/4,by=i?h*(.5+.5*Math.cos(t/(6100+i*700)+i)):py/4,r=Math.max(w,h)*.42,g=x.createRadialGradient(bx,by,0,bx,by,r);
+ g.addColorStop(0,c+'3d');g.addColorStop(1,c+'00');x.fillStyle=g;x.fillRect(0,0,w,h)});
+ if(!calm)requestAnimationFrame(draw)}
+draw(0);
+const words=["web dasturchi","g'oyalar ovchisi","kod yozuvchi","yangi narsa o'rganuvchi"];
+if(!calm){let w=0,i=words[0].length,d=-1;(function t(){i+=d;$('type').textContent=words[w].slice(0,i);let ms=d<0?45:90;if(i<=0){d=1;w=(w+1)%words.length}else if(i>=words[w].length){d=-1;ms=1600}setTimeout(t,ms)})()}
+const c={kimsan:"Men Imronbek. Namangandan, oddiy bolaman.",'qayerda oqiysan':"Algoritm o'quv kursida, web dasturlash.",'maktab qalay':"Error 404: a'lo baholar topilmadi.",yordamching:"Claude. Loyihalarimda yordam beradi.",tozalash:''};
+for(const k in c){const b=document.createElement('button');b.textContent=k;b.onclick=()=>{const o=$('out');o.textContent=c[k]?o.textContent+'\n\n> '+k+'\n'+c[k]:'';o.scrollTop=o.scrollHeight};$('cmds').append(b)}
+const s=$('snake').getContext('2d'),N=15,S=28;let body,dir,next,food,score,best=0,timer=null;
+try{best=+localStorage.getItem('best')||0}catch(e){}
+function place(){do food=[Math.random()*N|0,Math.random()*N|0];while(body.some(p=>p[0]==food[0]&&p[1]==food[1]))}
+function paint(){s.clearRect(0,0,420,420);
+ body.forEach((p,i)=>{s.fillStyle=`hsl(${190+i*9%150} 90% 62%)`;s.shadowColor=s.fillStyle;s.shadowBlur=16;s.beginPath();s.roundRect(p[0]*S+2,p[1]*S+2,S-4,S-4,10);s.fill()});
+ s.fillStyle=s.shadowColor='#f472b6';s.shadowBlur=26;s.beginPath();s.arc(food[0]*S+S/2,food[1]*S+S/2,9,0,7);s.fill();s.shadowBlur=0;
+ $('score').textContent='Ball: '+score+' · Rekord: '+best}
+function reset(){body=[[5,7],[4,7],[3,7]];dir=next=[1,0];score=0;place();paint()}
+function step(){dir=next;const h=[body[0][0]+dir[0],body[0][1]+dir[1]];
+ if(h[0]<0||h[1]<0||h[0]>=N||h[1]>=N||body.slice(0,-1).some(p=>p[0]==h[0]&&p[1]==h[1])){clearInterval(timer);timer=null;$('start').textContent='Yana';return}
+ body.unshift(h);
+ if(h[0]==food[0]&&h[1]==food[1]){score++;if(score>best){best=score;try{localStorage.setItem('best',best)}catch(e){}}place()}else body.pop();
+ paint()}
+function turn(a,b){if(a!=-dir[0]||b!=-dir[1])next=[a,b]}
+$('start').onclick=e=>{clearInterval(timer);reset();timer=setInterval(step,125);$('start').textContent='Qaytadan';e.currentTarget.blur()};
+addEventListener('keydown',e=>{const k={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(k&&timer){e.preventDefault();turn(...k)}});
+document.querySelectorAll('.pad button').forEach(b=>b.onclick=()=>turn(...b.dataset.d.split(',').map(Number)));
+let t0=null;$('snake').addEventListener('pointerdown',e=>t0=[e.clientX,e.clientY]);
+$('snake').addEventListener('pointerup',e=>{if(!t0)return;const dx=e.clientX-t0[0],dy=e.clientY-t0[1];t0=null;if(Math.max(Math.abs(dx),Math.abs(dy))<15)return;Math.abs(dx)>Math.abs(dy)?turn(Math.sign(dx),0):turn(0,Math.sign(dy))});
+reset();
+</script>
+</body>
+</html>
